@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StoreFlow.ai | Fully Interactive Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #0f172a; color: white; overflow-x: hidden; scroll-behavior: smooth; }
+        .bg-glow { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(79, 70, 229, 0.15) 0%, rgba(0,0,0,0) 70%); z-index: -1; transition: all 1s ease; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 40px; }
+        .text-gradient { background: linear-gradient(to right, #818cf8, #c084fc, #fb7185); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-size: 200% auto; animation: flow 3s linear infinite; }
+        @keyframes flow { to { background-position: 200% center; } }
+        .floating { animation: floating 3s ease-in-out infinite; }
+        @keyframes floating { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+        
+        /* Button Loading Effect */
+        .btn-loading { pointer-events: none; opacity: 0.7; }
+    </style>
+</head>
+<body class="p-6">
+
+    <div class="bg-glow" id="glow"></div>
+
+    <!-- Navigation -->
+    <nav class="max-w-7xl mx-auto flex justify-between items-center py-6 px-10 glass-card mb-10 sticky top-5 z-50">
+        <div onclick="window.location.reload()" class="flex items-center gap-4 group cursor-pointer">
+            <div class="relative flex items-center justify-center">
+                <div class="absolute inset-0 w-12 h-12 border-2 border-dashed border-indigo-500/50 rounded-full animate-[spin_8s_linear_infinite]"></div>
+                <div class="relative w-10 h-10 bg-gradient-to-tr from-indigo-600 to-rose-500 rounded-xl flex items-center justify-center shadow-[0_0_20px_rgba(79,70,229,0.5)] group-hover:rotate-12 transition-transform duration-500">
+                    <i data-lucide="zap" class="text-white w-6 h-6 fill-white"></i>
+                </div>
+            </div>
+            <div class="flex flex-col leading-none">
+                <span class="text-2xl font-black tracking-tighter text-white">StoreFlow<span class="text-indigo-400">.ai</span></span>
+                <span class="text-[10px] font-bold text-indigo-500 tracking-[0.2em] uppercase">Premium AI Builder</span>
+            </div>
+        </div>
+
+        <div class="hidden md:flex gap-8 font-bold text-slate-400">
+            <button onclick="showAlert('AI Studio is Loading...')" class="hover:text-white transition">AI Studio</button>
+            <button onclick="showAlert('Opening Marketplace...')" class="hover:text-white transition">Marketplace</button>
+            <button onclick="showAlert('Fetching Analytics...')" class="hover:text-white transition">Analytics</button>
+        </div>
+
+        <button onclick="startOnboarding()" id="navStartBtn" class="bg-white text-black px-6 py-2.5 rounded-full font-black hover:bg-indigo-500 hover:text-white transition-all duration-300 active:scale-90">
+            GET STARTED
+        </button>
+    </nav>
+
+    <!-- MAIN PRODUCT SECTION -->
+    <main class="max-w-7xl mx-auto grid grid-cols-12 gap-10 items-center min-h-[70vh]">
+        <div class="col-span-12 lg:col-span-6 space-y-8 p-6">
+            <div class="inline-flex items-center gap-2 bg-indigo-500/10 text-indigo-400 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest border border-indigo-500/20 animate-pulse">
+                <i data-lucide="sparkles" class="w-3 h-3"></i> AI-Optimized Premium Pick
+            </div>
+            <h1 id="pTitle" class="text-6xl md:text-8xl font-black leading-[0.9] tracking-tighter transition-all duration-700">SMART <br><span class="text-gradient">CHRONO X</span></h1>
+            <p id="pDesc" class="text-slate-400 text-xl font-medium max-w-lg leading-relaxed">Experience the next generation of wearable technology. Crafting excellence with AI-driven insights.</p>
+
+            <div class="flex items-center gap-8">
+                <div>
+                    <p class="text-slate-500 text-xs font-black uppercase mb-1">Price Strategy</p>
+                    <div id="pPrice" class="text-4xl font-black">$299.00</div>
+                </div>
+                <button onclick="launchStore(this)" class="bg-indigo-600 hover:bg-indigo-500 text-white px-10 py-5 rounded-[2rem] font-black text-sm uppercase tracking-widest shadow-2xl shadow-indigo-500/20 transition-all active:scale-95 flex items-center gap-3">
+                    <span id="btnText">Launch Store Now</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="col-span-12 lg:col-span-6 relative flex justify-center items-center">
+            <div class="glass-card w-full aspect-square max-w-lg flex items-center justify-center relative overflow-hidden group shadow-2xl">
+                <div id="productDisplay" class="text-[10rem] floating transition-all duration-1000 cursor-pointer hover:scale-110 active:rotate-12">⌚</div>
+                
+                <!-- Hover UI -->
+                <div class="absolute bottom-10 left-10 right-10 flex justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    <button onclick="changeNow(0)" class="glass-card px-4 py-2 text-[10px] font-bold hover:bg-white/10">PREV</button>
+                    <button onclick="changeNow(1)" class="glass-card px-4 py-2 text-[10px] font-bold hover:bg-white/10">NEXT</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        const premiumProducts = [
+            { title: "SMART <br><span class='text-gradient'>CHRONO X</span>", desc: "Next-gen wearable tech with AI insights.", price: "$299.00", icon: "⌚", glow: "rgba(79, 70, 229, 0.2)" },
+            { title: "SOUND <br><span class='text-gradient'>AURA PRO</span>", desc: "Crystal clear audio engineered by AI.", price: "$189.00", icon: "🎧", glow: "rgba(192, 132, 252, 0.2)" },
+            { title: "VISION <br><span class='text-gradient'>CORE V2</span>", desc: "AI-enhanced optics. Small size, massive power.", price: "$450.00", icon: "📷", glow: "rgba(251, 113, 133, 0.2)" }
+        ];
+
+        let index = 0;
+
+        // 1. Function to Change Product
+        function updateUI() {
+            const data = premiumProducts[index];
+            document.getElementById('pTitle').style.opacity = "0";
+            document.getElementById('productDisplay').style.opacity = "0";
+
+            setTimeout(() => {
+                document.getElementById('pTitle').innerHTML = data.title;
+                document.getElementById('pDesc').innerText = data.desc;
+                document.getElementById('pPrice').innerText = data.price;
+                document.getElementById('productDisplay').innerText = data.icon;
+                document.getElementById('glow').style.background = `radial-gradient(circle, ${data.glow} 0%, rgba(0,0,0,0) 70%)`;
+                
+                document.getElementById('pTitle').style.opacity = "1";
+                document.getElementById('productDisplay').style.opacity = "1";
+            }, 500);
+        }
+
+        // Auto change
+        let autoPlay = setInterval(() => { index = (index + 1) % premiumProducts.length; updateUI(); }, 5000);
+
+        // Manual Change Buttons
+        function changeNow(dir) {
+            clearInterval(autoPlay);
+            if(dir === 1) index = (index + 1) % premiumProducts.length;
+            else index = (index - 1 + premiumProducts.length) % premiumProducts.length;
+            updateUI();
+        }
+
+        // 2. Launch Store Action
+        function launchStore(btn) {
+            const originalText = document.getElementById('btnText').innerText;
+            btn.classList.add('btn-loading');
+            document.getElementById('btnText').innerText = "Analyzing Market...";
+            
+            setTimeout(() => {
+                document.getElementById('btnText').innerText = "Building Store...";
+                setTimeout(() => {
+                    document.getElementById('btnText').innerText = "🚀 STORE LIVE!";
+                    btn.style.backgroundColor = "#10b981";
+                    alert("Congratulations! Your Premium Store is now live on the server.");
+                    btn.classList.remove('btn-loading');
+                }, 1500);
+            }, 1500);
+        }
+
+        // 3. Generic Alert
+        function showAlert(msg) {
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-10 right-10 bg-indigo-600 text-white px-8 py-4 rounded-2xl font-bold shadow-2xl animate-bounce z-[100]";
+            toast.innerText = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // 4. Start Onboarding
+        function startOnboarding() {
+            document.getElementById('navStartBtn').innerText = "Loading...";
+            setTimeout(() => {
+                alert("Welcome to StoreFlow AI. Let's build your empire!");
+                document.getElementById('navStartBtn').innerText = "GET STARTED";
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

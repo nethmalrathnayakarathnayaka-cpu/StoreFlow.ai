@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StoreFlow.ai | Ultra Quality Showcase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: #0f172a; /* Dark Elegant Background */
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Dynamic Background Glow */
+        .bg-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.15) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            transition: all 2s ease;
+        }
+
+        /* Premium Card Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 40px;
+        }
+
+        /* Animated Text Gradient */
+        .text-gradient {
+            background: linear-gradient(to right, #818cf8, #c084fc, #fb7185);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: flow 3s linear infinite;
+        }
+
+        @keyframes flow {
+            to { background-position: 200% center; }
+        }
+
+        .product-image-container {
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body class="p-6">
+
+    <div class="bg-glow" id="glow"></div>
+
+    <!-- Navigation -->
+    <nav class="max-w-7xl mx-auto flex justify-between items-center py-6 px-10 glass-card mb-10">
+        <div class="flex items-center gap-2">
+            <div class="bg-indigo-600 p-2 rounded-xl"><i data-lucide="zap"></i></div>
+            <span class="text-2xl font-black italic tracking-tighter">StoreFlow<span class="text-indigo-400">.ai</span></span>
+        </div>
+        <div class="hidden md:flex gap-8 font-bold text-slate-400">
+            <a href="#" class="hover:text-white">AI Studio</a>
+            <a href="#" class="hover:text-white">Marketplace</a>
+            <a href="#" class="hover:text-white">Success Stories</a>
+        </div>
+        <button class="bg-white text-black px-6 py-2.5 rounded-full font-black hover:scale-105 transition">GET STARTED</button>
+    </nav>
+
+    <!-- MAIN PRODUCT SECTION -->
+    <main class="max-w-7xl mx-auto grid grid-cols-12 gap-10 items-center min-h-[70vh]">
+        
+        <!-- Left: Product Info -->
+        <div class="col-span-12 lg:col-span-6 space-y-8 p-6">
+            <div class="inline-flex items-center gap-2 bg-indigo-500/10 text-indigo-400 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest border border-indigo-500/20">
+                <i data-lucide="sparkles" class="w-3 h-3"></i> AI-Optimized Premium Pick
+            </div>
+            
+            <h1 id="pTitle" class="text-6xl md:text-8xl font-black leading-[0.9] tracking-tighter transition-all duration-700">
+                SMART <br><span class="text-gradient">CHRONO X</span>
+            </h1>
+
+            <p id="pDesc" class="text-slate-400 text-xl font-medium max-w-lg leading-relaxed">
+                Experience the next generation of wearable technology. Crafting excellence with AI-driven insights and premium materials.
+            </p>
+
+            <div class="flex items-center gap-8">
+                <div>
+                    <p class="text-slate-500 text-xs font-black uppercase mb-1">Price Strategy</p>
+                    <div id="pPrice" class="text-4xl font-black">$299.00</div>
+                </div>
+                <button class="bg-indigo-600 hover:bg-indigo-500 text-white px-10 py-5 rounded-[2rem] font-black text-sm uppercase tracking-widest shadow-2xl shadow-indigo-500/20 transition-all active:scale-95">
+                    Launch Store Now
+                </button>
+            </div>
+        </div>
+
+        <!-- Right: Animated Product Showcase -->
+        <div class="col-span-12 lg:col-span-6 relative flex justify-center items-center">
+            <div class="glass-card w-full aspect-square max-w-lg flex items-center justify-center relative overflow-hidden group">
+                <!-- Decorative Circles -->
+                <div class="absolute inset-0 opacity-20 group-hover:opacity-40 transition-opacity">
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 border-2 border-indigo-500 rounded-full animate-ping"></div>
+                </div>
+
+                <!-- Product Content -->
+                <div id="productDisplay" class="text-[10rem] floating transition-all duration-1000">
+                    ⌚
+                </div>
+
+                <!-- Feature Badges -->
+                <div class="absolute bottom-10 left-10 right-10 flex justify-between">
+                    <div class="glass-card px-4 py-2 text-[10px] font-bold">4K DISPLAY</div>
+                    <div class="glass-card px-4 py-2 text-[10px] font-bold">AI SENSORS</div>
+                    <div class="glass-card px-4 py-2 text-[10px] font-bold">TITANIUM</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SCRIPT FOR DYNAMIC CHANGES -->
+    <script>
+        lucide.createIcons();
+
+        // සැබෑ වාරික භාණ්ඩ ලැයිස්තුවක් (Simulation)
+        const premiumProducts = [
+            {
+                title: "SMART <br><span class='text-gradient'>CHRONO X</span>",
+                desc: "Experience the next generation of wearable technology. Crafting excellence with AI-driven insights.",
+                price: "$299.00",
+                icon: "⌚",
+                glow: "rgba(79, 70, 229, 0.2)"
+            },
+            {
+                title: "SOUND <br><span class='text-gradient'>AURA PRO</span>",
+                desc: "Crystal clear audio engineered by AI. Lossless sound, zero boundaries. The future of listening.",
+                price: "$189.00",
+                icon: "🎧",
+                glow: "rgba(192, 132, 252, 0.2)"
+            },
+            {
+                title: "VISION <br><span class='text-gradient'>CORE V2</span>",
+                desc: "Capture every detail with AI-enhanced optics. Small size, massive power. 8K native support.",
+                price: "$450.00",
+                icon: "📷",
+                glow: "rgba(251, 113, 133, 0.2)"
+            }
+        ];
+
+        let index = 0;
+
+        function updateProduct() {
+            const data = premiumProducts[index];
+            const pTitle = document.getElementById('pTitle');
+            const pDesc = document.getElementById('pDesc');
+            const pPrice = document.getElementById('pPrice');
+            const pDisplay = document.getElementById('productDisplay');
+            const glow = document.getElementById('glow');
+
+            // Fade Out Effect
+            pTitle.style.opacity = "0";
+            pTitle.style.transform = "translateX(-20px)";
+            pDisplay.style.opacity = "0";
+            pDisplay.style.transform = "scale(0.5)";
+
+            setTimeout(() => {
+                // Update Content
+                pTitle.innerHTML = data.title;
+                pDesc.innerText = data.desc;
+                pPrice.innerText = data.price;
+                pDisplay.innerText = data.icon;
+                glow.style.background = `radial-gradient(circle, ${data.glow} 0%, rgba(0,0,0,0) 70%)`;
+
+                // Fade In Effect
+                pTitle.style.opacity = "1";
+                pTitle.style.transform = "translateX(0)";
+                pDisplay.style.opacity = "1";
+                pDisplay.style.transform = "scale(1)";
+            }, 800);
+
+            index = (index + 1) % premiumProducts.length;
+        }
+
+        // තත්පර 5කට වරක් භාණ්ඩය වෙනස් කිරීම (Auto Change)
+        setInterval(updateProduct, 5000);
+
+    </script>
+</body>
+</html>

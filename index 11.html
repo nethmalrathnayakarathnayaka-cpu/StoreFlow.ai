@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StoreFlow.ai | International Executive Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #010409; color: white; overflow: hidden; }
+        .glass { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(25px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        
+        .activity-entry { animation: slideIn 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards; opacity: 0; }
+        @keyframes slideIn { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .status-glow { box-shadow: 0 0 20px rgba(99, 102, 241, 0.2); }
+        .payout-glow { box-shadow: 0 0 20px rgba(16, 185, 129, 0.2); }
+    </style>
+</head>
+<body class="p-4 md:p-8 h-screen flex flex-col">
+
+    <!-- EXECUTIVE TOP BAR -->
+    <nav class="flex justify-between items-center p-6 glass rounded-[2.5rem] mb-8 status-glow">
+        <div class="flex items-center gap-5">
+            <div class="bg-indigo-600 p-3 rounded-2xl shadow-xl shadow-indigo-500/30">
+                <i data-lucide="globe-2" class="w-6 h-6 text-white"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-black uppercase tracking-tighter">Global<span class="text-indigo-500">Live</span></h1>
+                <p class="text-[10px] font-bold text-slate-500 tracking-widest uppercase">Admin: Mr. Nethmal Rathnayaka</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="text-right hidden sm:block">
+                <p class="text-[9px] font-black text-slate-500 uppercase tracking-widest">Server Status</p>
+                <p class="text-xs font-black text-green-400">OPTIMIZED 99.9%</p>
+            </div>
+            <div class="h-10 w-[1px] bg-white/10"></div>
+            <div class="bg-white/5 px-5 py-2.5 rounded-2xl border border-white/10 flex items-center gap-3">
+                <span class="relative flex h-3 w-3">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-3 w-3 bg-indigo-500"></span>
+                </span>
+                <span class="text-xs font-black uppercase tracking-widest text-indigo-100">Live Feed</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="grid grid-cols-12 gap-8 flex-1 overflow-hidden">
+        
+        <!-- LEFT: INTERNATIONAL REVENUE STATS -->
+        <div class="col-span-12 lg:col-span-4 space-y-6">
+            <div class="glass p-10 rounded-[3.5rem] border-b-4 border-indigo-500/50">
+                <h2 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-2">Portfolio Overview</h2>
+                <h3 class="text-3xl font-black mb-8 text-white">Mr. Nethmal</h3>
+                
+                <div class="space-y-6">
+                    <div class="p-6 bg-white/5 rounded-[2rem] border border-white/5">
+                        <p class="text-[10px] font-black text-indigo-400 uppercase tracking-widest mb-1">Global Sales</p>
+                        <div class="flex justify-between items-center">
+                            <h4 id="orderCount" class="text-3xl font-black">12,504</h4>
+                            <div class="text-green-400 text-xs font-bold bg-green-400/10 px-2 py-1 rounded-lg">+4.2%</div>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-white/5 rounded-[2rem] border border-white/5">
+                        <p class="text-[10px] font-black text-green-400 uppercase tracking-widest mb-1">Total Payouts</p>
+                        <div class="flex justify-between items-center">
+                            <h4 id="payoutTotal" class="text-3xl font-black">$241,890</h4>
+                            <i data-lucide="credit-card" class="text-slate-600"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REGIONAL NODES -->
+            <div class="glass p-8 rounded-[3rem]">
+                <h4 class="text-[10px] font-black text-slate-500 uppercase mb-4 tracking-widest">Active Data Nodes</h4>
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold">New York, USA</span>
+                        <span class="text-green-400 font-black">Online</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold">London, UK</span>
+                        <span class="text-green-400 font-black">Online</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold">Tokyo, JP</span>
+                        <span class="text-indigo-400 font-black">Syncing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: INTERNATIONAL LIVE ACTIVITY -->
+        <div class="col-span-12 lg:col-span-8 glass rounded-[3.5rem] p-10 flex flex-col overflow-hidden">
+            <div class="flex justify-between items-center mb-8 border-b border-white/5 pb-6">
+                <h3 class="text-xl font-black flex items-center gap-3 italic">
+                    <i data-lucide="zap" class="text-amber-400"></i> WORLDWIDE STREAM
+                </h3>
+                <div class="flex gap-2">
+                    <span class="w-2 h-2 bg-slate-700 rounded-full"></span>
+                    <span class="w-2 h-2 bg-slate-700 rounded-full"></span>
+                    <span class="w-2 h-2 bg-slate-700 rounded-full"></span>
+                </div>
+            </div>
+
+            <!-- Feed Container -->
+            <div id="liveStream" class="flex-1 space-y-4 overflow-y-auto pr-4 scroll-smooth">
+                <!-- International logs go here -->
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // 100% FOREIGN DATA ONLY
+        const foreignNames = [
+            "Alexander Fischer", "Emma Thompson", "Yuki Takahashi", "Liam O'Sullivan",
+            "Charlotte Dubois", "Hans Müller", "Mateo Garcia", "Sophia Petrova",
+            "Oliver Schmidt", "Isabella Rossi", "James Sterling", "Lucas Van den Berg",
+            "Mia Johansson", "Noah Bennett", "Ava Morrison", "Sebastian Klein"
+        ];
+
+        const regions = [
+            { flag: "🇺🇸", loc: "United States" },
+            { flag: "🇬🇧", loc: "United Kingdom" },
+            { flag: "🇩🇪", loc: "Germany" },
+            { flag: "🇯🇵", loc: "Japan" },
+            { flag: "🇦🇺", loc: "Australia" },
+            { flag: "🇨🇦", loc: "Canada" },
+            { flag: "🇫🇷", loc: "France" },
+            { flag: "🇮🇹", loc: "Italy" },
+            { flag: "🇳🇱", loc: "Netherlands" }
+        ];
+
+        const items = ["Quantum Watch", "AI Neuro Pods", "Cyber Hub X", "Eco Grid Mini", "Bio-Metric Ring"];
+        
+        const stream = document.getElementById('liveStream');
+        let orderVal = 12504;
+        let payVal = 241890;
+
+        function updateStream() {
+            const isSale = Math.random() > 0.3;
+            const name = foreignNames[Math.floor(Math.random() * foreignNames.length)];
+            const reg = regions[Math.floor(Math.random() * regions.length)];
+            const item = items[Math.floor(Math.random() * items.length)];
+            const val = (Math.random() * 200 + 40).toFixed(2);
+
+            const card = document.createElement('div');
+            card.className = `activity-entry flex items-center justify-between p-5 rounded-[2rem] border border-white/5 ${isSale ? 'bg-indigo-500/5 status-glow' : 'bg-green-500/5 payout-glow'}`;
+
+            if(isSale) {
+                orderVal++;
+                document.getElementById('orderCount').innerText = orderVal.toLocaleString();
+                card.innerHTML = `
+                    <div class="flex items-center gap-5">
+                        <div class="w-12 h-12 bg-indigo-600/10 rounded-2xl flex items-center justify-center text-indigo-400">
+                            <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-black text-white">${name} <span class="text-slate-500 ml-2 font-medium">${reg.flag} ${reg.loc}</span></p>
+                            <p class="text-[10px] font-bold text-indigo-400 uppercase tracking-widest mt-0.5">Purchased ${item}</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-md font-black text-white">+$${val}</p>
+                        <p class="text-[9px] text-slate-500 font-bold uppercase tracking-tighter">Verified Order</p>
+                    </div>
+                `;
+            } else {
+                payVal += parseFloat(val);
+                document.getElementById('payoutTotal').innerText = "$" + Math.floor(payVal).toLocaleString();
+                card.innerHTML = `
+                    <div class="flex items-center gap-5">
+                        <div class="w-12 h-12 bg-green-600/10 rounded-2xl flex items-center justify-center text-green-400">
+                            <i data-lucide="arrow-up-right" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-black text-white">${name} <span class="text-slate-500 ml-2 font-medium">${reg.flag}</span></p>
+                            <p class="text-[10px] font-bold text-green-400 uppercase tracking-widest mt-0.5">Withdrawal Successful</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-md font-black text-green-400">-$${val}</p>
+                        <p class="text-[9px] text-slate-500 font-bold uppercase tracking-tighter">Payment Sent</p>
+                    </div>
+                `;
+            }
+
+            stream.prepend(card);
+            lucide.createIcons();
+
+            if(stream.children.length > 7) stream.removeChild(stream.lastChild);
+        }
+
+        setInterval(updateStream, 2000);
+        for(let i=0; i<4; i++) setTimeout(updateStream, i*400);
+
+    </script>
+</body>
+</html>

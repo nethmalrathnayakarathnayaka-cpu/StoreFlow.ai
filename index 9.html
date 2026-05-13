@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StoreFlow.ai | The Ultimate AI Business Suite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #020617; color: white; overflow-x: hidden; }
+        .glass { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .sales-popup { position: fixed; bottom: 20px; left: 20px; background: white; color: black; padding: 12px 20px; border-radius: 20px; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: slideUp 0.5s ease out; z-index: 1000; }
+        @keyframes slideUp { from { transform: translateY(100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .stat-card:hover { border-color: #6366f1; transform: scale(1.02); transition: all 0.3s; }
+    </style>
+</head>
+<body class="p-4">
+
+    <!-- LIVE SALES POPUP (Simulated) -->
+    <div id="salesPopup" class="sales-popup hidden">
+        <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center text-xl">🔥</div>
+        <div>
+            <p class="text-xs font-bold text-slate-500 uppercase">Recent Sale</p>
+            <p class="text-sm font-black"><span id="buyerName">Someone</span> bought a <span id="boughtItem">Product</span></p>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div class="max-w-7xl mx-auto">
+        
+        <!-- Top Nav -->
+        <nav class="flex justify-between items-center p-6 glass rounded-[2.5rem] mb-8 mt-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600 p-2 rounded-xl"><i data-lucide="layout-dashboard" class="text-white"></i></div>
+                <h1 class="text-xl font-black tracking-tighter uppercase">Command<span class="text-indigo-500">Center</span></h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="hidden md:block text-right">
+                    <p class="text-[10px] font-bold text-slate-500 uppercase">Account Balance</p>
+                    <p class="text-sm font-black text-green-400">$14,250.00</p>
+                </div>
+                <div class="w-10 h-10 bg-slate-800 rounded-full border border-slate-700"></div>
+            </div>
+        </nav>
+
+        <div class="grid grid-cols-12 gap-6">
+            
+            <!-- LEFT COLUMN: QUICK STATS -->
+            <div class="col-span-12 lg:col-span-8 space-y-6">
+                <!-- Analytics Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="glass p-6 rounded-[2rem] stat-card">
+                        <p class="text-slate-500 text-xs font-bold uppercase tracking-widest">Total Visits</p>
+                        <h2 class="text-3xl font-black mt-2">84.2K</h2>
+                        <p class="text-green-400 text-xs mt-1 font-bold">↑ 12% this week</p>
+                    </div>
+                    <div class="glass p-6 rounded-[2rem] stat-card">
+                        <p class="text-slate-500 text-xs font-bold uppercase tracking-widest">Store Sales</p>
+                        <h2 class="text-3xl font-black mt-2">1,240</h2>
+                        <p class="text-green-400 text-xs mt-1 font-bold">↑ 5.4% this week</p>
+                    </div>
+                    <div class="glass p-6 rounded-[2rem] stat-card">
+                        <p class="text-slate-500 text-xs font-bold uppercase tracking-widest">AI Profit</p>
+                        <h2 class="text-3xl font-black mt-2">$4,820</h2>
+                        <p class="text-indigo-400 text-xs mt-1 font-bold">New Record!</p>
+                    </div>
+                </div>
+
+                <!-- DOMAIN SEARCH TOOL -->
+                <div class="glass p-8 rounded-[3rem] relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-8 opacity-10"><i data-lucide="globe" class="w-32 h-32"></i></div>
+                    <h3 class="text-2xl font-black mb-2">Find a Domain Name</h3>
+                    <p class="text-slate-400 mb-6 text-sm">AI will suggest the best available .com domains for your niche.</p>
+                    <div class="flex flex-col md:flex-row gap-3">
+                        <input id="domainInput" type="text" placeholder="Enter your niche (e.g. Luxury Watches)" class="flex-1 bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-indigo-500 transition">
+                        <button onclick="searchDomain()" class="bg-indigo-600 hover:bg-indigo-500 px-8 py-4 rounded-2xl font-black transition-all active:scale-95">CHECK AVAILABILITY</button>
+                    </div>
+                    <div id="domainResults" class="mt-4 flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: AI CHAT & SETTINGS -->
+            <div class="col-span-12 lg:col-span-4 space-y-6">
+                <div class="glass p-8 rounded-[3rem] h-full flex flex-col">
+                    <h3 class="text-xl font-black mb-6 flex items-center gap-2">
+                        <i data-lucide="message-square" class="text-indigo-500"></i> AI Assistant
+                    </h3>
+                    <div class="flex-1 bg-black/20 rounded-2xl p-4 mb-4 min-h-[200px] text-sm text-slate-400">
+                        <p class="bg-indigo-600/20 p-3 rounded-xl mb-3 text-indigo-300">👋 Hello! How can I help you optimize your store today?</p>
+                    </div>
+                    <div class="relative">
+                        <input type="text" placeholder="Ask AI anything..." class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm outline-none">
+                        <button class="absolute right-2 top-2 text-indigo-500"><i data-lucide="send" class="w-5 h-5"></i></button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // 1. AI DOMAIN SEARCH
+        function searchDomain() {
+            const input = document.getElementById('domainInput').value;
+            if(!input) return alert("Enter a niche!");
+            
+            const results = document.getElementById('domainResults');
+            results.innerHTML = "<p class='text-xs animate-pulse'>AI is searching...</p>";
+            
+            setTimeout(() => {
+                results.innerHTML = "";
+                const names = [".com", ".ai", ".store"].map(ext => input.toLowerCase().replace(" ", "") + ext);
+                names.forEach(name => {
+                    results.innerHTML += `<div class="bg-green-500/10 text-green-400 border border-green-500/20 px-3 py-1.5 rounded-lg text-xs font-bold">${name} - $12.99</div>`;
+                });
+            }, 1500);
+        }
+
+        // 2. SIMULATED LIVE SALES POPUP
+        const names = ["Amila", "Kasun", "Sarah", "John", "Priya"];
+        const products = ["Smart Watch", "AI Hoodie", "Gaming Mouse", "Drone"];
+
+        function showSale() {
+            const popup = document.getElementById('salesPopup');
+            document.getElementById('buyerName').innerText = names[Math.floor(Math.random()*names.length)];
+            document.getElementById('boughtItem').innerText = products[Math.floor(Math.random()*products.length)];
+            
+            popup.classList.remove('hidden');
+            setTimeout(() => { popup.classList.add('hidden'); }, 4000);
+        }
+
+        // Show sale every 10 seconds
+        setInterval(showSale, 10000);
+
+    </script>
+</body>
+</html>

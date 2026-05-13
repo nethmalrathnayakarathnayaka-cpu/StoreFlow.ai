@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StoreFlow.ai | AliExpress Integrated</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f4f7fe; scroll-behavior: smooth; }
+        .category-pill:hover { background: #4f46e5; color: white; transform: translateY(-2px); }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .active-cat { background: #4f46e5 !important; color: white !important; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1000; backdrop-filter: blur(8px); }
+        .modal.active { display: flex; }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="modal items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-[2.5rem] p-10 relative">
+            <button onclick="toggleModal('loginModal')" class="absolute top-6 right-6"><i data-lucide="x"></i></button>
+            <h2 class="text-3xl font-black mb-6">Login to StoreFlow</h2>
+            <div class="space-y-4">
+                <input type="text" placeholder="Email" class="w-full px-6 py-4 rounded-2xl bg-slate-50 border-none outline-none focus:ring-2 focus:ring-indigo-500">
+                <button onclick="alert('Success!')" class="w-full bg-indigo-600 text-white py-4 rounded-2xl font-black">CONTINUE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b px-8 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <div class="bg-indigo-600 p-2 rounded-lg text-white"><i data-lucide="zap"></i></div>
+            <span class="text-2xl font-black italic">StoreFlow<span class="text-indigo-600">.ai</span></span>
+        </div>
+        <div class="flex gap-6 items-center">
+            <button onclick="toggleModal('loginModal')" class="font-bold hover:text-indigo-600 transition">Login</button>
+            <button onclick="document.getElementById('market').scrollIntoView()" class="bg-slate-900 text-white px-6 py-2.5 rounded-full font-bold">Start Selling</button>
+        </div>
+    </nav>
+
+    <!-- HERO / BUILDER PREVIEW -->
+    <section class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-12 gap-8">
+        <!-- AI Builder Panel -->
+        <div class="col-span-12 lg:col-span-4">
+            <div class="bg-white p-8 rounded-[2.5rem] shadow-xl border border-indigo-50">
+                <h3 class="text-xl font-black mb-6 flex items-center gap-2 text-indigo-600">
+                    <i data-lucide="cpu"></i> AI GENERATOR
+                </h3>
+                <div class="space-y-4">
+                    <input type="text" id="pName" placeholder="Product Name" class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-2 border-transparent focus:border-indigo-500 outline-none font-bold">
+                    <textarea id="pFeat" rows="3" placeholder="Describe features..." class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-2 border-transparent focus:border-indigo-500 outline-none font-bold"></textarea>
+                    <button onclick="generateAI()" id="genBtn" class="w-full bg-indigo-600 text-white py-5 rounded-2xl font-black text-lg shadow-lg shadow-indigo-200 active:scale-95 transition">
+                        GENERATE STORE NOW
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Preview -->
+        <div class="col-span-12 lg:col-span-8">
+            <div id="previewCard" class="bg-white min-h-[450px] rounded-[3rem] shadow-sm border p-10 relative overflow-hidden flex flex-col justify-center">
+                <div id="loader" class="hidden absolute inset-0 bg-white/90 z-10 flex flex-col items-center justify-center">
+                    <div class="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+                    <p class="mt-4 font-black text-indigo-600 text-xs tracking-widest uppercase">AI is Building...</p>
+                </div>
+                <div class="space-y-6">
+                    <h1 id="outTitle" class="text-5xl font-black leading-tight tracking-tighter">Choose a Product <br><span class="text-indigo-600">From Marketplace.</span></h1>
+                    <p id="outDesc" class="text-lg text-slate-500 font-medium leading-relaxed">Select a category below to see trending products. Click on a product to import it to your AI builder automatically.</p>
+                    <div id="outPrice" class="text-4xl font-black">$0.00</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARKETPLACE (CATEGORIES & PRODUCTS) -->
+    <section id="market" class="max-w-7xl mx-auto px-6 py-12">
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <h2 class="text-3xl font-black">AliExpress Trending</h2>
+                <p class="text-slate-500">Pick a winner and let AI do the marketing.</p>
+            </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex flex-wrap gap-3 mb-10">
+            <button onclick="filterCat('All')" class="category-pill active-cat px-6 py-3 bg-white rounded-full font-bold shadow-sm border transition">All Products</button>
+            <button onclick="filterCat('Tech')" class="category-pill px-6 py-3 bg-white rounded-full font-bold shadow-sm border transition">Electronics</button>
+            <button onclick="filterCat('Fashion')" class="category-pill px-6 py-3 bg-white rounded-full font-bold shadow-sm border transition">Fashion</button>
+            <button onclick="filterCat('Home')" class="category-pill px-6 py-3 bg-white rounded-full font-bold shadow-sm border transition">Home & Decor</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Products will be injected here -->
+        </div>
+    </section>
+
+    <script>
+        lucide.createIcons();
+
+        // Sample Data (AliExpress Style)
+        const products = [
+            { id: 1, cat: 'Tech', name: 'M3 Smart Watch', price: 29.99, img: '⌚', feat: 'Heart rate monitor, OLED screen, Waterproof' },
+            { id: 2, cat: 'Tech', name: 'Pro Wireless Pods', price: 45.00, img: '🎧', feat: 'Noise cancelling, 24hr battery, Deep bass' },
+            { id: 3, cat: 'Fashion', name: 'Urban Hoodie', price: 35.50, img: '🧥', feat: '100% Cotton, Oversized fit, Unisex' },
+            { id: 4, cat: 'Home', name: 'Sunset Lamp', price: 15.99, img: '💡', feat: '16 Colors, Remote control, USB powered' },
+            { id: 5, cat: 'Tech', name: 'Gaming Mouse', price: 55.00, img: '🖱️', feat: '12000 DPI, RGB Lights, Mechanical' },
+            { id: 6, cat: 'Home', name: 'Air Purifier', price: 89.00, img: '🌀', feat: 'HEPA Filter, Silent mode, Smart App' }
+        ];
+
+        // 1. Render Products
+        function renderProducts(filter = 'All') {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+            
+            const filtered = filter === 'All' ? products : products.filter(p => p.cat === filter);
+
+            filtered.forEach(p => {
+                grid.innerHTML += `
+                    <div onclick="selectProduct('${p.name}', '${p.feat}')" class="product-card bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm cursor-pointer transition-all">
+                        <div class="text-5xl mb-4 bg-slate-50 h-32 flex items-center justify-center rounded-2xl">${p.img}</div>
+                        <div class="text-xs font-bold text-indigo-600 mb-1 uppercase tracking-widest">${p.cat}</div>
+                        <h4 class="text-lg font-black mb-2">${p.name}</h4>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold">$${p.price}</span>
+                            <button class="bg-indigo-50 text-indigo-600 p-2 rounded-lg hover:bg-indigo-600 hover:text-white transition">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            lucide.createIcons();
+        }
+
+        // 2. Select Product (එබූ විට builder එකට යනවා)
+        function selectProduct(name, feat) {
+            document.getElementById('pName').value = name;
+            document.getElementById('pFeat').value = feat;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            // Flash effect to show it's selected
+            document.getElementById('pName').parentElement.classList.add('ring-4', 'ring-indigo-200');
+            setTimeout(() => document.getElementById('pName').parentElement.classList.remove('ring-4', 'ring-indigo-200'), 1000);
+        }
+
+        // 3. Category Filter
+        function filterCat(cat) {
+            document.querySelectorAll('.category-pill').forEach(btn => btn.classList.remove('active-cat'));
+            event.target.classList.add('active-cat');
+            renderProducts(cat);
+        }
+
+        // 4. AI Generation
+        function generateAI() {
+            const name = document.getElementById('pName').value;
+            if(!name) return alert("Select a product first!");
+
+            const btn = document.getElementById('genBtn');
+            const loader = document.getElementById('loader');
+
+            btn.disabled = true;
+            btn.innerHTML = "Generating Store...";
+            loader.classList.remove('hidden');
+
+            setTimeout(() => {
+                document.getElementById('outTitle').innerHTML = `${name} <span class="text-indigo-600">Official Store</span>`;
+                document.getElementById('outDesc').innerText = `The most viral ${name} of 2026. Optimized with AI to provide high conversion rates. Get yours now and enjoy the premium experience.`;
+                document.getElementById('outPrice').innerText = "$" + (Math.random() * 50 + 20).toFixed(2);
+                
+                loader.classList.add('hidden');
+                btn.disabled = false;
+                btn.innerHTML = "STORE GENERATED!";
+                btn.classList.replace('bg-indigo-600', 'bg-green-600');
+                
+                setTimeout(() => {
+                    btn.innerHTML = "GENERATE STORE NOW";
+                    btn.classList.replace('bg-green-600', 'bg-indigo-600');
+                }, 2000);
+            }, 2000);
+        }
+
+        function toggleModal(id) {
+            document.getElementById(id).classList.toggle('active');
+        }
+
+        // Initial Load
+        renderProducts();
+    </script>
+</body>
+</html>
